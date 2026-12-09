@@ -30,3 +30,14 @@ p, li { color: var(--ink); }
 a { color: var(--ink); text-underline-offset: 3px; }
 .mail { display: inline-block; background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
 footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+/* "How it works": three app screenshots side by side; on a phone they scroll sideways. */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 8px; }
+.steps figure { margin: 0; }
+.steps img { display: block; width: 100%; height: auto; border-radius: 9% / 4.2%; border: 1px solid var(--line); background: var(--surface); }
+.steps figcaption { font-size: 15px; line-height: 1.45; margin-top: 10px; color: var(--ink-secondary); }
+.steps figcaption b { color: var(--ink); }
+@media (max-width: 560px) {
+  .steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto;
+           scroll-snap-type: x mandatory; margin: 12px -20px 8px; padding: 0 20px 8px; scroll-padding: 0 20px; }
+  .steps figure { scroll-snap-align: start; }
+}
